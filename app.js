@@ -338,10 +338,12 @@ var MI={
  support:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9.5 11.5l2 2 3.5-4"/></svg>',
  past:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 21h8M9 17h6"/></svg>'
 };
-var MENU=[['info','GUIDE','大会要項','日程・会場・競技方法・出場チーム'],['@https://dodge-portal.vercel.app/special/joshi-sogo','TEAMS','代表チーム紹介','DODGE PORTALの特設ページ（各代表への道）'],['sns','SNS','日本ドッジボール協会 公式SNS','Instagramの最新投稿'],['support','PARTNERS','ご後援・ご協力','ご支援いただいている皆様'],['past','ARCHIVE','過去大会','第1回〜第12回の歴代成績']];
+var MENU=[['info','GUIDE','大会要項','日程・会場・競技方法・出場チーム'],['@https://dodge-portal.vercel.app/special/joshi-sogo','TEAMS','代表チーム紹介','DODGE PORTAL 特設ページ'],['sns','SNS','公式SNS','日本ドッジボール協会のInstagram'],['support','PARTNERS','ご後援・ご協力','ご支援いただいている皆様'],['past','ARCHIVE','過去大会','第1回〜第12回の歴代成績']];
 function viewMenu(){
-  return '<div class="mhead"><span>MENU</span><small>大会の情報をまとめてご覧いただけます</small></div><div class="menu">'+MENU.map(function(m,i){var ext=m[0].charAt(0)==='@',tg=ext?'a':'button',at=ext?'href="'+m[0].slice(1)+'" target="_blank" rel="noopener"':'type="button" data-tab="'+m[0]+'"';return '<'+tg+' '+at+' class="mt wide"><span class="mt-ic">'+(ext?MI.teams:MI[m[0]])+'</span><span class="mt-en">'+m[1]+'</span><b class="mt-t">'+m[2]+'</b><small class="mt-d">'+m[3]+'</small><span class="mt-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+(ext?'<path d="M7 17L17 7M9 7h8v8"/>':'<path d="M5 12h14M13 6l6 6-6 6"/>')+'</svg></span></'+tg+'>'}).join('')+'</div>';
+  return '<div class="mhead2"><span>MENU</span></div><nav class="mb">'+MENU.map(function(m,i){var ext=m[0].charAt(0)==='@',tg=ext?'a':'button',at=ext?'href="'+m[0].slice(1)+'" target="_blank" rel="noopener"':'type="button" data-tab="'+m[0]+'"';
+    return '<'+tg+' '+at+' class="mbi '+(i%2?'b':'o')+'" style="--d:'+(i*70)+'ms"><span class="mb-en" aria-hidden="true">'+m[1]+'</span><span class="mb-ic">'+(ext?MI.teams:MI[m[0]])+'</span><span class="mb-t"><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="mb-go" aria-hidden="true">'+(ext?'↗':'▶')+'</span></'+tg+'>'}).join('')+'</nav>';
 }
+
 
 /* ---------- 管理者 ---------- */
 function allMatches(C){var out=PM.slice();tourMatches(C).forEach(function(m){if(!m.sets){out.push(m);return}
