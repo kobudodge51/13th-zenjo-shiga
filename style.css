@@ -712,3 +712,6 @@ a.mt{color:var(--ink)!important}
 .igs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;justify-items:center}
 .igadd{display:flex;gap:8px}.igadd input{flex:1;min-width:0;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--solid);color:var(--ink)}
 .iglist{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:12px}.iglist li a{word-break:break-all;margin-right:6px}
+
+button.hlg{border:0;background:none;padding:0;cursor:pointer;border-radius:8px}
+button.hlg:active{transform:scale(.94)}
