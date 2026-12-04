@@ -391,6 +391,7 @@ function viewEntry(C){
       var n=0;COURTS.forEach(function(c){n=Math.max(n,rm.filter(function(m){return m.court===c}).length)});
       for(var i=0;i<n;i++)h+='<div class="e5r">'+COURTS.map(function(c){var m=rm.filter(function(x){return x.court===c})[i];return m?entryLine(m):'<div class="e5b e5x"></div>'}).join('')+'</div>'});
     h+='</div>';return h}
+  if(!wideEntry()){var pv='';h+='<div class="ecl">'+list.map(function(m){var sec=m.kind==='pre'?'予選リーグ':'決勝トーナメント',x='';if(sec!==pv){x='<p class="e4s">'+sec+'</p>';pv=sec}return x+entryCard(m)}).join('')+'</div>';return h}
   h+='<div class="etbl-wrap"><table class="etbl"><colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c3"><col><col class="c7"><col class="c8"></colgroup><thead><tr><th>試合</th><th class="r">チーム（左）</th><th colspan="3">内野人数</th><th>チーム（右）</th><th>Vポイント後</th><th></th></tr></thead><tbody>';
   var prev='';
   list.forEach(function(m){

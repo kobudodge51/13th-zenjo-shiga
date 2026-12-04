@@ -761,3 +761,18 @@ button.hlg:active{transform:scale(.94)}
 .top .tt .sync{font-style:normal;opacity:.85}
 .top .tt .vis{font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:0 7px;line-height:16px;flex:none}
 @media (max-width:420px){.top .tt .sync{display:none}}
+
+/* スマホ入力：1試合1枚のカード */
+.ecl{display:grid;gap:8px}
+.ecl .ec{padding:9px 12px 10px;gap:6px}
+.ecl .ec-r{grid-template-columns:minmax(0,1fr) 56px}
+.ecl .ec-n{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.ecl .ec input.num{width:56px;height:44px;font-size:22px}
+.ecl .ec-h .sv{padding:6px 12px;font-size:12.5px}
+.ecl .ec-h .del{font-size:12px}
+.ecl .ec-v input.vnum{width:44px;height:36px;font-size:18px}
+.ecl .ec-v .vl{font-size:12px}
+.e5b{grid-template-columns:32px minmax(0,1fr) 58px minmax(0,1fr) 44px 34px}
+.e5v{flex-wrap:nowrap}
+.e5b input.vnum{width:20px}
+.e5b .sv{white-space:nowrap;padding:1px 3px;font-size:9px}
