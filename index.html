@@ -38,7 +38,7 @@ window.PK_CONFIG = {
   <button type="button" class="skip">SKIP ▸</button>
 </div>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;
-var R=Math.random,i,h='',P=['slam','wipe','speed','split','spot'],p=P[Math.floor(R()*P.length)];
+var R=Math.random,i,h='',P=['slam','wipe','speed','spot'],p=P[Math.floor(R()*P.length)];
 try{var q=location.search.match(/intro=(\w+)/);if(q&&P.indexOf(q[1])>=0)p=q[1]}catch(e){}
 el.classList.add('p-'+p);var fx=el.querySelector('.i-fx');
 if(p==='slam'){h='<i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>';for(i=0;i<22;i++){var a=i/22*Math.PI*2,d=140+R()*160;h+='<i class="shard" style="--bx:'+(Math.cos(a)*d).toFixed(0)+'px;--by:'+(Math.sin(a)*d).toFixed(0)+'px;--r:'+(R()*360).toFixed(0)+'deg;--c:'+(i%2?'#F15A24':'#3D7BFF')+'"></i>'}}
