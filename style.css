@@ -756,3 +756,8 @@ button.hlg:active{transform:scale(.94)}
 .hidecard.on{border:2px solid #E53E3E;background:color-mix(in srgb,#E53E3E 10%,var(--surface))}
 .hidecard .btn:not(.primary){background:linear-gradient(135deg,#E53E3E,#B91C1C);box-shadow:0 8px 18px rgba(229,62,62,.3)}
 .hidden-c h2{justify-content:center}.hidden-c h2::before{display:none}
+
+.top .tt span{gap:6px}
+.top .tt .sync{font-style:normal;opacity:.85}
+.top .tt .vis{font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:0 7px;line-height:16px;flex:none}
+@media (max-width:420px){.top .tt .sync{display:none}}
