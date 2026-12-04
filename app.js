@@ -134,7 +134,7 @@ function matchCard(m,opt){
     (m.kind==='tour'&&v&&!v.set&&v.a===v.b&&v.fa!=null?'<div class="mx">時間終了 '+v.a+'-'+v.b+' → Vポイント → '+v.fa+'-'+v.fb+'</div>':'')+
     (sv?'<div class="sets">'+setLine(sv.sets)+'</div>':'')+'</div>';
 }
-function nextKeys(all){var n={};COURTS.forEach(function(c){for(var i=0;i<all.length;i++){var m=all[i];if(m.court!==c)continue;var done=m.kind==='pre'?!!sc(m.key):!!m.t.v;if(!done){if(m.a&&m.b)n[m.key]=1;break}}});return n}
+function nextKeys(all){var n={};COURTS.forEach(function(c){for(var i=0;i<all.length;i++){var m=all[i];if(m.court!==c)continue;var done=m.kind==='pre'?!!sc(m.key):!!m.t.v;if(!done){n[m.key]=1;break}}});return n}
 
 /* ---------- トップ ---------- */
 function hero(){
