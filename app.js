@@ -155,7 +155,7 @@ function liveBoard(C){
   var doneN=C.played.D+C.played.S,totalN=C.total.D+C.total.S;
   var tdone=Z.TOUR.filter(function(d){return C.T[d.id].win}).length;
   if(!list.some(Boolean)&&tdone===Z.TOUR.length)return '';
-  return '<div class="card live-b"><h2>進行中の試合</h2><p class="note">A〜Dコートで進行中・次に行う試合です。予選 '+doneN+' / '+totalN+' 試合、決勝トーナメント '+tdone+' / '+Z.TOUR.length+' 試合が終了。</p><div class="lb">'+
+  return '<div class="card live-b"><h2>各コート試合結果速報</h2><p class="note">A〜Dコートで進行中・次に行う試合です。予選 '+doneN+' / '+totalN+' 試合、決勝トーナメント '+tdone+' / '+Z.TOUR.length+' 試合が終了。</p><div class="lb">'+
    list.map(function(m,i){var c=COURTS[i];if(!m)return '<div class="mc empty"><div class="mh"><i class="cb" style="--cc:'+CC[c]+'">'+c+'</i>このコートの試合は終了</div></div>';return matchCard(m,{court:true,time:true})}).join('')+'</div></div>'}
 function viewTop(C){
   var h=hero();
@@ -374,6 +374,8 @@ function entryLine(m){var ok=!!(m.a&&m.b)&&!m.off,st=rowState(m),k=m.key,tie=m.k
    '<span class="n">'+(ok?esc(m.b):'<em>'+esc(m.off?'':(m.pb||'未確定'))+'</em>')+'</span>'+
    (m.kind==='tour'?'<span class="vin e5v'+(tie?' on':'')+'">'+numIn(m,k,'fa',tie,'Vポイント後の左',' vnum')+numIn(m,k,'fb',tie,'Vポイント後の右',' vnum')+'<i class="vl" hidden></i></span>':'<span class="na">引分可</span>')+
    '<span class="op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1"'+(ok?'':' disabled')+'>'+(st==='saved'?'済':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1">消</button>':'')+'</span></div>'}
+function viewHidden(){return hero()+'<div class="card hidden-c"><div class="hc-ic">⏳</div><h2>ただいま結果を集計しております</h2><p>正確な結果をお届けするため、試合結果の表示を一時的に止めています。<br>まもなく再開しますので、しばらくお待ちください。</p><p class="note">大会要項・過去大会などは、下の「MENU」からご覧いただけます。</p></div>'}
+function hideCard(){return '<div class="card hidecard'+(state.hide?' on':'')+'"><div class="hd-row"><div><h2>一般の方への結果表示</h2><p class="note">'+(state.hide?'<b>現在：止めています。</b>一般の方には「ただいま結果を集計しております」の画面が出ています。管理者には今までどおりすべて表示されます。':'<b>現在：表示中。</b>結果に間違いがあったときなどは「表示を止める」を押すと、一般の方には「集計しております」の画面だけが出ます。')+'</p></div><button type="button" class="btn '+(state.hide?'primary':'')+'" data-hide="'+(state.hide?'0':'1')+'">'+(state.hide?'表示を再開する':'表示を止める')+'</button></div></div>'}
 function viewEntry(C){
   var ms=allMatches(C),need=ms.filter(function(m){return !m.off}),n=need.filter(function(m){return sc(m.key)}).length;
   var list=need.filter(function(m){return (!ecourt||m.court===ecourt)&&(efil==='pre'?m.kind==='pre':efil==='tour'?m.kind==='tour':efil==='todo'?!sc(m.key):true)});
@@ -442,7 +444,8 @@ function render(){
   var C;try{C=compute()}catch(e){console.error(e);return}
   if(tab==='entry'&&!isAdmin())tab='login';
   var th=document.documentElement.getAttribute('data-theme');
-  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='tour'?viewTour(C):tab==='info'?viewInfo():tab==='menu'?viewMenu():tab==='past'?viewPast():tab==='sns'?viewSns():tab==='support'?viewSupport():tab==='entry'?viewEntry(C)+drawCard(C)+igCard():tab==='login'?viewLogin():viewTop(C);
+  var HID=state.hide&&!isAdmin()&&['top','sched','league','tour'].indexOf(tab)>=0;
+  var body=HID?viewHidden():tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='tour'?viewTour(C):tab==='info'?viewInfo():tab==='menu'?viewMenu():tab==='past'?viewPast():tab==='sns'?viewSns():tab==='support'?viewSupport():tab==='entry'?hideCard()+viewEntry(C)+drawCard(C)+igCard():tab==='login'?viewLogin():viewTop(C);
   var tabs=[['top','速報',ICON.top],['sched','進行',ICON.sched],['league','予選',ICON.league],['tour','トーナメント',ICON.tour],['menu','MENU',ICON.menu]];
   if(isAdmin())tabs.push(['entry','入力',ICON.entry]);
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null;
@@ -451,7 +454,7 @@ function render(){
    '<header class="top"><div class="wrap"><button type="button" class="hlg" data-tab="top" aria-label="速報（トップ）へ戻る"><img src="img/logo.webp" alt="" width="1000" height="789"></button><div class="tt"><b>第13回 全日本女子総合<span class="xs">ドッジボール選手権</span></b><span><i class="live'+(online?' on':'')+'"></i>'+(online?'LIVE 速報中':'速報ページ')+(lastSync?'・'+lastSync+' 更新':'')+(VIS?'・👀 '+Number(VIS.total).toLocaleString('ja-JP'):'')+'</span></div>'+
    '<button type="button" class="hbtn hig" data-tab="sns" aria-label="日本ドッジボール協会の公式SNS">'+MI.sns+'</button><button type="button" class="hbtn" data-share aria-label="このページをシェア">'+ICON.share+'</button>'+
    '<div class="themesw" role="group" aria-label="表示モード"><button type="button" data-th="light" aria-label="ライトモード" aria-pressed="'+(th!=='dark')+'">'+ICON.sun+'</button><button type="button" data-th="dark" aria-label="ダークモード" aria-pressed="'+(th==='dark')+'">'+ICON.moon+'</button></div></div></header>'+
-   (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中</span><button type="button" id="logout">ログアウト</button></div></div>':'')+
+   (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中'+(state.hide?'（一般の方への結果表示：停止中）':'')+'</span><button type="button" id="logout">ログアウト</button></div></div>':'')+
    '<main><div class="wrap">'+(SUBT.indexOf(tab)>=0?'<button type="button" class="back" data-tab="menu">‹ MENUへ戻る</button>':'')+(loadError?'<div class="alert">'+esc(loadError)+'</div>':'')+body+'</div></main>'+
    '<footer><div class="wrap"><span class="credit">主催：一般財団法人日本ドッジボール協会</span>'+(isAdmin()?'':'<button type="button" class="linkbtn" data-tab="login">管理者ログイン</button>')+'</div></footer>'+
    '<nav class="bottomnav" aria-label="メニュー"><div class="in">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(tab===t[0]||(t[0]==='menu'&&SUBT.indexOf(tab)>=0)?' aria-current="page"':'')+'>'+t[2]+'<span>'+t[1]+'</span></button>'}).join('')+'</div></nav>';
@@ -467,7 +470,7 @@ function stamp(){var d=new Date();lastSync=d.getHours()+':'+String(d.getMinutes(
 function loadAll(){if(!sb)return Promise.resolve(false);
   return Promise.all([sb.from(P+'_results').select('key,a,b,w,updated_at'),rpc(P+'_data',{})]).then(function(r){
     if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]=parseW({a:x.a,b:x.b,w:x.w})});state.scores=s;
-    var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};state.ig=d.ig||[];var dr=d.draw||{};
+    var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};state.hide=!!d.hide;state.ig=d.ig||[];var dr=d.draw||{};
     if(loaded&&!Object.keys(state.draw).length&&Object.keys(dr).length&&!isAdmin())toast('🎉 決勝トーナメントの組み合わせが決まりました！');
     state.draw=dr;loaded=true;loadError='';stamp();if(tab!=='login'&&!(tab==='entry'&&Object.keys(drafts).length))render();return true;
   }).catch(function(e){console.error(e);loadError=loaded?'':'結果の読み込みに失敗しました。電波の良い場所で右上の更新ボタンを押してください。';render();return false})}
@@ -494,6 +497,8 @@ document.addEventListener('click',function(e){
   t=e.target.closest('[data-del]');if(t){var dk=t.getAttribute('data-del'),dm=findM(dk);if(!window.confirm((dm&&dm.a||'')+' × '+(dm&&dm.b||'')+' の結果を消しますか？'))return;once(rpc(P+'_delete_result',{p_key:dk}).then(function(r){if(r.error)throw r.error;delete state.scores[dk];delete drafts[dk];render();toast('結果を消しました')}).catch(werr));return}
   t=e.target.closest('[data-adj]');if(t){var code=t.getAttribute('data-adj'),adj={};for(var q in state.adj)adj[q]=state.adj[q];var dd=+t.getAttribute('data-d');if(dd)adj[code]=(+adj[code]||0)+dd;else delete adj[code];
     once(rpc(P+'_save_adj',{p_adj:adj}).then(function(r){if(r.error)throw r.error;state.adj=adj;render();toast('順位を調整しました')}).catch(werr));return}
+  t=e.target.closest('[data-hide]');if(t){var hv=t.getAttribute('data-hide')==='1';if(hv&&!window.confirm('一般の方への結果表示を止めますか？（「集計しております」の画面になります）'))return;
+    once(rpc(P+'_set_hide',{p_hide:hv}).then(function(r){if(r.error)throw r.error;state.hide=hv;render();toast(hv?'一般の方への表示を止めました':'一般の方への表示を再開しました')}).catch(werr));return}
   if(e.target.closest('[data-igadd]')){var inp=document.getElementById('igurl'),u=igUrl(inp&&inp.value);if(!u){toast('Instagramの投稿のURLを貼り付けてください');return}var nl=[u].concat((state.ig||[]).filter(function(x){return igUrl(x)!==u}));
     once(rpc(P+'_save_ig',{p_ig:nl}).then(function(r){if(r.error)throw r.error;state.ig=nl;render();toast('投稿を追加しました')}).catch(werr));return}
   t=e.target.closest('[data-igdel]');if(t){var ix=+t.getAttribute('data-igdel'),nl2=(state.ig||[]).filter(function(_,i){return i!==ix});if(!window.confirm('この投稿を掲載から外しますか？'))return;

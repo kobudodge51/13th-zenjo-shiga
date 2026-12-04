@@ -747,3 +747,12 @@ button.hlg:active{transform:scale(.94)}
 
 .hbtn.hig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);border-color:rgba(255,255,255,.45)}
 .hbtn.hig svg{width:18px;height:18px}
+
+.hidden-c{justify-items:center;text-align:center;padding:28px 18px}
+.hc-ic{font-size:40px}
+.hidden-c p{margin:0;font-size:14px;line-height:1.8;font-weight:600}
+.hidecard .hd-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.hidecard .hd-row>div{flex:1;min-width:240px;display:grid;gap:6px}
+.hidecard.on{border:2px solid #E53E3E;background:color-mix(in srgb,#E53E3E 10%,var(--surface))}
+.hidecard .btn:not(.primary){background:linear-gradient(135deg,#E53E3E,#B91C1C);box-shadow:0 8px 18px rgba(229,62,62,.3)}
+.hidden-c h2{justify-content:center}.hidden-c h2::before{display:none}
