@@ -744,3 +744,6 @@ button.hlg:active{transform:scale(.94)}
 .mb-en{position:absolute;right:44px;top:50%;translate:0 -50%;z-index:-1;font-family:var(--num);font-weight:700;font-size:44px;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.28);white-space:nowrap;pointer-events:none}
 @media (max-width:420px){.mb-en{font-size:34px}.mb-t b{font-size:16.5px}}
 .mb-en{-webkit-text-stroke:1px rgba(255,255,255,.2)}
+
+.hbtn.hig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);border-color:rgba(255,255,255,.45)}
+.hbtn.hig svg{width:18px;height:18px}

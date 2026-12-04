@@ -338,7 +338,7 @@ var MI={
  support:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9.5 11.5l2 2 3.5-4"/></svg>',
  past:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 21h8M9 17h6"/></svg>'
 };
-var MENU=[['info','GUIDE','大会要項','日程・会場・競技方法・出場チーム'],['support','PARTNERS','ご後援・ご協力','ご支援いただいている皆様'],['@https://dodge-portal.vercel.app/special/joshi-sogo','QUALIFIERS','ブロック・地方予選結果','各都道府県・ブロックの代表決定大会'],['sns','SNS','公式SNS','日本ドッジボール協会のInstagram'],['past','ARCHIVE','過去大会','第1回〜第12回の歴代成績']];
+var MENU=[['info','GUIDE','大会要項','日程・会場・競技方法・出場チーム'],['support','PARTNERS','ご後援・ご協力','ご支援いただいている皆様'],['@https://dodge-portal.vercel.app/special/joshi-sogo','QUALIFIERS','ブロック・地方予選結果','各都道府県・ブロックの代表決定大会'],['past','ARCHIVE','過去大会','第1回〜第12回の歴代成績']];
 function viewMenu(){
   return '<div class="mhead2"><span>MENU</span></div><nav class="mb">'+MENU.map(function(m,i){var ext=m[0].charAt(0)==='@',tg=ext?'a':'button',at=ext?'href="'+m[0].slice(1)+'" target="_blank" rel="noopener"':'type="button" data-tab="'+m[0]+'"';
     return '<'+tg+' '+at+' class="mbi '+(i%2?'b':'o')+'" style="--d:'+(i*70)+'ms"><span class="mb-en" aria-hidden="true">'+m[1]+'</span><span class="mb-ic">'+(ext?MI.teams:MI[m[0]])+'</span><span class="mb-t"><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="mb-go" aria-hidden="true">'+(ext?'↗':'▶')+'</span></'+tg+'>'}).join('')+'</nav>';
@@ -449,7 +449,7 @@ function render(){
   document.body.classList.toggle('wide',tab==='sched'||tab==='entry');
   document.getElementById('app').innerHTML=
    '<header class="top"><div class="wrap"><button type="button" class="hlg" data-tab="top" aria-label="速報（トップ）へ戻る"><img src="img/logo.webp" alt="" width="1000" height="789"></button><div class="tt"><b>第13回 全日本女子総合<span class="xs">ドッジボール選手権</span></b><span><i class="live'+(online?' on':'')+'"></i>'+(online?'LIVE 速報中':'速報ページ')+(lastSync?'・'+lastSync+' 更新':'')+(VIS?'・👀 '+Number(VIS.total).toLocaleString('ja-JP'):'')+'</span></div>'+
-   '<button type="button" class="hbtn" id="refresh" aria-label="最新情報に更新">'+ICON.reload+'</button><button type="button" class="hbtn" data-share aria-label="このページをシェア">'+ICON.share+'</button>'+
+   '<button type="button" class="hbtn hig" data-tab="sns" aria-label="日本ドッジボール協会の公式SNS">'+MI.sns+'</button><button type="button" class="hbtn" data-share aria-label="このページをシェア">'+ICON.share+'</button>'+
    '<div class="themesw" role="group" aria-label="表示モード"><button type="button" data-th="light" aria-label="ライトモード" aria-pressed="'+(th!=='dark')+'">'+ICON.sun+'</button><button type="button" data-th="dark" aria-label="ダークモード" aria-pressed="'+(th==='dark')+'">'+ICON.moon+'</button></div></div></header>'+
    (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中</span><button type="button" id="logout">ログアウト</button></div></div>':'')+
    '<main><div class="wrap">'+(SUBT.indexOf(tab)>=0?'<button type="button" class="back" data-tab="menu">‹ MENUへ戻る</button>':'')+(loadError?'<div class="alert">'+esc(loadError)+'</div>':'')+body+'</div></main>'+
