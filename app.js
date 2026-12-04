@@ -155,7 +155,7 @@ function liveBoard(C){
   var doneN=C.played.D+C.played.S,totalN=C.total.D+C.total.S;
   var tdone=Z.TOUR.filter(function(d){return C.T[d.id].win}).length;
   if(!list.some(Boolean)&&tdone===Z.TOUR.length)return '';
-  return '<div class="card live-b"><h2>いまのコート</h2><p class="note">各コートの次の試合です。予選 '+doneN+' / '+totalN+' 試合、決勝トーナメント '+tdone+' / '+Z.TOUR.length+' 試合が終了。</p><div class="lb">'+
+  return '<div class="card live-b"><h2>進行中の試合</h2><p class="note">A〜Dコートで進行中・次に行う試合です。予選 '+doneN+' / '+totalN+' 試合、決勝トーナメント '+tdone+' / '+Z.TOUR.length+' 試合が終了。</p><div class="lb">'+
    list.map(function(m,i){var c=COURTS[i];if(!m)return '<div class="mc empty"><div class="mh"><i class="cb" style="--cc:'+CC[c]+'">'+c+'</i>このコートの試合は終了</div></div>';return matchCard(m,{court:true,time:true})}).join('')+'</div></div>'}
 function viewTop(C){
   var h=hero();
